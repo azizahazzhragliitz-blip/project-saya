@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Flora | Toko Bunga Segar Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --primary: #d48166;
+            --secondary: #373a40;
+            --accent: #e91e63;
+            --bg-light: #fdfaf8;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            color: var(--secondary);
+            background: var(--bg-light);
+            line-height: 1.6;
+        }
+        /* --- NAVIGATION --- */
+        
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 3000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+        
+        .nav-right-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        /* --- VIEW COUNTER IN NAVBAR --- */
+        
+        .nav-views {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            background: #fff8f5;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 129, 102, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            font-size: 14px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        /* --- HERO SECTION --- */
+        
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://plus.unsplash.com/premium_photo-1661292066962-48e5815dc7ce?w=1200&auto=format&fit=crop&q=60');
+            background-size: cover;
+            background-position: center;
+            height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 8vw, 70px);
+            margin-bottom: 10px;
+            animation: fadeInDown 1s ease;
+        }
+        
+        header p {
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            animation: fadeInUp 1s ease 0.5s backwards;
+        }
+        /* --- MAIN CONTAINER --- */
+        
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 80px 20px;
+        }
+        
+        section {
+            margin-bottom: 60px;
+        }
+        
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: var(--primary);
+            margin: 15px auto;
+        }
+        /* --- PRODUCT GRID --- */
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+        
+        .item {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .item h3 {
+            font-family: 'Playfair Display', serif;
+            margin: 10px 0 5px 0;
+            font-size: 22px;
+        }
+        
+        .price {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+        
+        .care-note {
+            background: #fff8f5;
+            border-left: 3px solid var(--primary);
+            padding: 10px;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .care-note b {
+            display: block;
+            color: var(--primary);
+            font-size: 11px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        
+        .item p.desc {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        
+        select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            background: #f9f9f9;
+            width: 100%;
+            margin-bottom: 15px;
+            outline: none;
+        }
+        
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+        }
+        /* --- FLOATING CART --- */
+        
+        .cart-icon-float {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: var(--secondary);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: 0.3s;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent);
+            color: white;
+            font-size: 11px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid white;
+        }
+        /* --- MODAL --- */
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 4000;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            padding: 40px;
+            border-radius: 25px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #ccc;
+        }
+        
+        .checkout-form input,
+        .checkout-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+        
+        .contact-section {
+            background: var(--white);
+            padding: 80px 5%;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1100px;
+            margin: auto;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #1a1a1a;
+            color: #888;
+            font-size: 13px;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            header h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="#" class="logo"> FRESH FLORA</a>
+        <div class="nav-right-container">
+            <ul class="nav-links">
+                <li><a href="#">Beranda</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#produk">Koleksi</a></li>
+                <li><a href="#kontak">Hubungi</a></li>
+                <li><a href="javascript:void(0)" onclick="toggleModal()">🛒</a></li>
+            </ul>
+            <div class="nav-views">
+                <span>👁️</span> <span id="view-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <p>WELCOME TO OUR SHOP</p>
+        <h1>Keindahan di Setiap Kelopak</h1>
+    </header>
+
+    <div class="cart-icon-float" onclick="toggleModal()">
+        🛒
+        <div class="cart-count" id="cart-count">0</div>
+    </div>
+
+    <div class="modal-overlay" id="modalCart">
+        <div class="modal-content">
+            <span class="close-modal" onclick="toggleModal()">&times;</span>
+            <h3 style="font-family: 'Playfair Display'; font-size: 24px;">Tas Belanja</h3>
+            <ul id="cart-list" style="list-style: none; padding: 0;"></ul>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0;">
+                <span>Total Estimasi</span>
+                <span style="font-size: 1.4em; font-weight: 700; color: var(--primary);">Rp <span id="total">0</span></span>
+            </div>
+            <div class="checkout-form">
+                <input type="text" id="nama" placeholder="Nama Lengkap">
+                <input type="email" id="email" placeholder="Alamat Email">
+                <textarea id="alamat" rows="3" placeholder="Alamat Pengiriman"></textarea>
+                <button class="btn" style="margin-top: 10px;" onclick="checkout()">Checkout Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <section id="tentang">
+            <h2>Tentang Kami</h2>
+            <p style="text-align: center; max-width: 700px; margin: auto; color: #666;">
+                Kami percaya bahwa bunga bukan sekadar tanaman, melainkan pesan perasaan yang tak terucap. Fresh Flora menghadirkan bunga premium yang dipilih langsung dari petani lokal terbaik setiap pagi.
+            </p>
+        </section>
+
+        <section id="produk">
+            <h2>Koleksi Favorit</h2>
+            <div class="grid">
+                <div class="item">
+                    <img src="https://images.unsplash.com/photo-1561229316-d4fc5ad0ea55?w=600&auto=format&fit=crop&q=60">
+                    <h3>Bunga Hydrangea</h3>
+                    <p class="price">Rp 40.000 <small>/ 10 tangkai</small></p>
+                    <p class="desc">Bawa kelembutan emosi dan ketulusan hati ke dalam ruanganmu dengan mekarnya bunga Hydrangea.</p>
+                    <div class="care-note">
+                        <b>Tips Perawatan:</b> Pastikan vas selalu penuh air bersih dan semprot kelopaknya secara rutin agar tetap segar dan tidak cepat layu.
+                    </div>
+                    <select id="warna6">
+                        <option>Merah</option><option>Kuning</option><option>Pink</option>
+                    </select>
+                    <button class="btn" onclick="addCart('Gerbera',50000,'warna6')">Tambah ke Keranjang</button>
+                </div>
+
+                <div class="item">
+                    <img src="https://images.unsplash.com/photo-1597583995844-edce63cc1cb0?w=600&auto=format&fit=crop&q=60">
+                    <h3>Bunga Gerbera</h3>
+                    <p class="price">Rp 50.000 <small>/ 10 tangkai</small></p>
+                    <p class="desc">Bunga cerah penuh warna yang membangkitkan suasana hati di setiap ruangan.</p>
+                    <div class="care-note">
+                        <b>Tips Perawatan:</b> Potong batang secara diagonal & ganti air setiap 2 hari agar tetap segar hingga 7-10 hari.
+                    </div>
+                    <select id="warna6b">
+                        <option>Merah</option><option>Kuning</option><option>Pink</option>
+                    </select>
+                    <button class="btn" onclick="addCart('Gerbera',50000,'warna6b')">Tambah ke Keranjang</button>
+                </div>
+
+                <div class="item">
+                    <img src="https://images.unsplash.com/photo-1626161290912-d415a83683fb?w=600&auto=format&fit=crop&q=60">
+                    <h3>Bunga Mawar</h3>
+                    <p class="price">Rp 50.000 <small>/ 10 tangkai</small></p>
+                    <p class="desc">Simbol cinta abadi. Tersedia dalam berbagai pilihan warna elegan.</p>
+                    <div class="care-note">
+                        <b>Tips Perawatan:</b> Hindari terkena sinar matahari langsung & buang daun yang terendam air untuk mencegah bakteri.
+                    </div>
+                    <select id="warna1">
+                        <option>Merah</option><option>Putih</option><option>Pink</option><option>Kuning</option>
+                    </select>
+                    <button class="btn" onclick="addCart('Mawar',50000,'warna1')">Tambah ke Keranjang</button>
+                </div>
+
+                <div class="item">
+                    <img src="https://images.pexels.com/photos/34559265/pexels-photo-34559265.jpeg?auto=compress&cs=tinysrgb&w=600">
+                    <h3>Bunga Lili</h3>
+                    <p class="price">Rp 60.000 <small>/ 10 tangkai</small></p>
+                    <p class="desc">Kesucian dan keanggunan terpancar dari aroma dan bentuk kelopak lili kami.</p>
+                    <div class="care-note">
+                        <b>Tips Perawatan:</b> Cabut serbuk sari (anther) saat mekar agar kelopak tidak kotor dan bunga bertahan lebih lama.
+                    </div>
+                    <select id="warna4">
+                        <option>Putih</option><option>Pink</option>
+                    </select>
+                    <button class="btn" onclick="addCart('Lili',60000,'warna4')">Tambah ke Keranjang</button>
+                </div>
+
+                <div class="item">
+                    <img src="https://images.unsplash.com/photo-1543409777-30250849aa3e?w=600&auto=format&fit=crop&q=60">
+                    <h3>Bunga Matahari</h3>
+                    <p class="price">Rp 60.000 <small>/ 10 tangkai</small></p>
+                    <p class="desc">Hadirkan kehangatan mentari ke dalam rumah dengan buket matahari kami.</p>
+                    <div class="care-note">
+                        <b>Tips Perawatan:</b> Gunakan vas yang tinggi karena batangnya berat. Berikan air yang cukup setiap pagi.
+                    </div>
+                    <select id="warna3">
+                        <option>Kuning</option><option>Orange</option>
+                    </select>
+                    <button class="btn" onclick="addCart('Matahari',60000,'warna3')">Tambah ke Keranjang</button>
+                </div>
+
+                <div class="item">
+                    <img src="https://images.unsplash.com/photo-1730663860905-c7360812798d?w=600&auto=format&fit=crop&q=60">
+                    <h3>Bunga Krisan</h3>
+                    <p class="price">Rp 80.000 <small>/ 10 tangkai</small></p>
+                    <p class="desc">Bunga yang melambangkan umur panjang dan kebahagiaan yang tulus.</p>
+                    <div class="care-note">
+                        <b>Tips Perawatan:</b> Bunga paling tahan lama. Pastikan sirkulasi udara baik dan air vas selalu jernih.
+                    </div>
+                    <select id="warna8">
+                        <option>Kuning</option><option>Putih</option><option>Ungu</option>
+                    </select>
+                    <button class="btn" onclick="addCart('Krisan',80000,'warna8')">Tambah ke Keranjang</button>
+                </div>
+
+                <div class="item">
+                    <img src="https://media.istockphoto.com/id/1048248664/id/foto/pemuda-yang-sangat-baik-dalam-kemeja-hitam-memegang-buket-bunga-mekar-besar-tulip-putih-segar.webp?a=1&b=1&s=612x612&w=0&k=20&c=qrtn3LaigpM74IIkhpv6TLeWg5cBu6NPk2T45LyIr0A=">
+                    <h3>Bunga Tulip</h3>
+                    <p class="price">Rp 80.000 <small>/ 10 tangkai</small></p>
+                    <p class="desc">Impor kualitas premium dengan bentuk yang sangat artistik dan modern.</p>
+                    <div class="care-note">
+                        <b>Tips Perawatan:</b> Gunakan air dingin (tambah es batu jika perlu). Tulip akan terus tumbuh meski sudah dipotong.
+                    </div>
+                    <select id="warna2">
+                        <option>Putih</option><option>Pink</option><option>Ungu</option>
+                    </select>
+                    <button class="btn" onclick="addCart('Tulip',80000,'warna2')">Tambah ke Keranjang</button>
+                </div>
+
+                <div class="item">
+                    <img src="https://images.unsplash.com/photo-1656056970577-caee1d98311a?w=600&auto=format&fit=crop&q=60">
+                    <h3>Bunga Peony</h3>
+                    <p class="price">Rp 90.000 <small>/ 10 tangkai</small></p>
+                    <p class="desc">Bunga paling mewah untuk momen yang paling tak terlupakan dalam hidup.</p>
+                    <div class="care-note">
+                        <b>Tips Perawatan:</b> Letakkan di tempat sejuk. Jika kuncup sulit mekar, usap lembut kelopak terluarnya.
+                    </div>
+                    <select id="warna5">
+                        <option>Pink</option><option>Putih</option>
+                    </select>
+                    <button class="btn" onclick="addCart('Peony',90000,'warna5')">Tambah ke Keranjang</button>
+                </div>
+
+                <div class="item">
+                    <img src="https://images.unsplash.com/photo-1703076640160-2cac67f4c7e0?w=600&auto=format&fit=crop&q=60">
+                    <h3>Bunga Anyelir</h3>
+                    <p class="price">Rp 100.000 <small>/ 10 tangkai</small></p>
+                    <p class="desc">Ketahanan luar biasa dengan tekstur kelopak yang unik dan menawan.</p>
+                    <div class="care-note">
+                        <b>Tips Perawatan:</b> Jangan menyemprot air langsung ke kelopak bunga karena dapat memicu pembusukan.
+                    </div>
+                    <select id="warna7">
+                        <option>Merah</option><option>Pink</option>
+                    </select>
+                    <button class="btn" onclick="addCart('Anyelir',100000,'warna7')">Tambah ke Keranjang</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="contact-section" id="kontak">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h4>Alamat Kami</h4>
+                <p>Jl. Bunga Anggrek No. 123<br>Jember, Jawa Timur<br>Indonesia</p>
+            </div>
+            <div class="contact-info">
+                <h4>Hubungi</h4>
+                <p>WhatsApp: +62 812-3456-7890<br>Email: hello@freshflora.id</p>
+                <div class="social-links">
+                    <a href="#" style="margin-right:10px; color:var(--primary); text-decoration:none; font-weight:600;">INSTAGRAM</a>
+                    <a href="#" style="color:var(--primary); text-decoration:none; font-weight:600;">TIKTOK</a>
+                </div>
+            </div>
+            <div class="contact-info">
+                <h4>Janji Kami</h4>
+                <p>Kami menjamin kesegaran setiap tangkai bunga yang kami kirimkan. Karena kebahagiaan Anda adalah prioritas kami.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 FRESH FLORA . FRESH FLOWER EVERYDAY</p>
+    </footer>
+
+    <script>
+        // LOGIC VIEWS
+        document.addEventListener("DOMContentLoaded", function() {
+            let count = localStorage.getItem("page_views") || 0;
+            count++;
+            localStorage.setItem("page_views", count);
+            document.getElementById("view-count").innerText = count;
+        });
+
+        let cart = [];
+
+        function toggleModal() {
+            const modal = document.getElementById("modalCart");
+            modal.style.display = (modal.style.display === "flex") ? "none" : "flex";
+        }
+
+        function addCart(nama, harga, warnaId) {
+            let warna = document.getElementById(warnaId).value;
+            cart.push({
+                nama,
+                harga,
+                warna
+            });
+            renderCart();
+            alert(`✓ ${nama} (${warna}) ditambahkan ke keranjang.`);
+        }
+
+        function renderCart() {
+            let list = document.getElementById("cart-list");
+            let total = 0;
+            list.innerHTML = "";
+
+            cart.forEach((item) => {
+                let li = document.createElement("li");
+                li.style.display = "flex";
+                li.style.justifyContent = "space-between";
+                li.style.padding = "12px 0";
+                li.style.borderBottom = "1px solid #f0f0f0";
+                li.innerHTML = `
+                    <span>${item.nama} <small style="color:#999">(${item.warna})</small></span>
+                    <span style="font-weight:600">Rp ${item.harga.toLocaleString()}</span>
+                `;
+                list.appendChild(li);
+                total += item.harga;
+            });
+
+            document.getElementById("total").innerText = total.toLocaleString();
+            document.getElementById("cart-count").innerText = cart.length;
+        }
+
+        function checkout() {
+            let nama = document.getElementById("nama").value;
+            let email = document.getElementById("email").value;
+            let alamat = document.getElementById("alamat").value;
+
+            if (cart.length == 0) {
+                alert("Tas belanja Anda masih kosong.");
+                return;
+            }
+            if (!nama || !email || !alamat) {
+                alert("Mohon lengkapi detail pengiriman Anda.");
+                return;
+            }
+
+            alert(`Terima kasih, ${nama}!\nPesanan Anda sedang kami siapkan.\nDetail telah dikirim ke ${email}.`);
+
+            cart = [];
+            document.getElementById("nama").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("alamat").value = "";
+            renderCart();
+            toggleModal();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById("modalCart");
+            if (event.target == modal) toggleModal();
+        }
+    </script>
+
+</body>
+
+</html>
